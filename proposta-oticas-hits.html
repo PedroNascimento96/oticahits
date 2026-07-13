@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposta Comercial — Óticas Hit's · Fluxe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0C0C0D;
+  --bg-soft:#131315;
+  --card:#18181B;
+  --card-border:#26262B;
+  --text:#F5F4F2;
+  --text-dim:#A6A5A1;
+  --text-faint:#6E6D6A;
+  --orange:#F24E00;
+  --orange-soft:rgba(242,78,0,.12);
+  --radius:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Manrope',sans-serif;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+::selection{background:var(--orange);color:#fff}
+
+.wrap{max-width:1060px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- noise ---------- */
+body::after{
+  content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- topbar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(12,12,13,.82);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--card-border);
+}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;padding:14px clamp(20px,5vw,48px);max-width:1060px;margin:0 auto}
+.fluxe-mark{font-weight:800;letter-spacing:.14em;font-size:clamp(15px,2vw,17px);color:var(--orange)}
+.fluxe-sub{font-size:10px;letter-spacing:.22em;color:var(--text-faint);text-transform:uppercase;display:block;margin-top:1px}
+.top-tag{font-size:clamp(10px,1.5vw,12px);letter-spacing:.14em;text-transform:uppercase;color:var(--text-dim)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:clamp(64px,10vw,120px) 0 clamp(48px,7vw,80px)}
+.hero-glow{
+  position:fixed;top:-120px;left:50%;transform:translateX(-50%);
+  width:900px;height:520px;pointer-events:none;z-index:0;
+  background:radial-gradient(600px 340px at 50% 0%,rgba(242,78,0,.16),transparent 70%);
+}
+.hero .wrap{position:relative;z-index:2}
+.eyebrow{
+  display:inline-block;font-size:clamp(10px,1.5vw,12px);letter-spacing:.18em;
+  text-transform:uppercase;color:var(--orange);font-weight:700;margin-bottom:18px;
+}
+h1{
+  font-size:clamp(30px,5.4vw,54px);font-weight:800;line-height:1.14;
+  letter-spacing:-.02em;max-width:20ch;
+}
+h1 .hl{color:var(--orange)}
+.hero p.lead{
+  margin-top:22px;font-size:clamp(15px,2.1vw,18px);color:var(--text-dim);max-width:62ch;
+}
+
+/* ---------- sections ---------- */
+section{position:relative;z-index:2;padding:clamp(44px,7vw,84px) 0}
+section.alt{background:var(--bg-soft);border-top:1px solid var(--card-border);border-bottom:1px solid var(--card-border)}
+h2{font-size:clamp(22px,3.4vw,32px);font-weight:800;letter-spacing:-.01em;margin:10px 0 14px;color:var(--orange)}
+.sec-intro{color:var(--text-dim);max-width:66ch;font-size:clamp(14px,1.9vw,16.5px)}
+
+/* ---------- cards ---------- */
+.grid{display:grid;gap:16px;margin-top:32px}
+.grid.c2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.grid.c3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{
+  background:var(--card);border:1px solid var(--card-border);
+  border-radius:var(--radius);padding:clamp(20px,3vw,28px);
+}
+.card h3{font-size:clamp(15.5px,2.1vw,18px);font-weight:700;margin-bottom:8px}
+.card p{color:var(--text-dim);font-size:clamp(13.5px,1.8vw,15px)}
+.card ul{list-style:none;margin-top:10px}
+.card ul li{
+  color:var(--text-dim);font-size:clamp(13.5px,1.8vw,15px);
+  padding:7px 0 7px 22px;position:relative;border-bottom:1px solid rgba(255,255,255,.04);
+}
+.card ul li:last-child{border-bottom:none}
+.card ul li::before{
+  content:"";position:absolute;left:2px;top:15px;width:7px;height:7px;
+  border-radius:50%;background:var(--orange);
+}
+.hl{color:var(--orange);font-weight:700}
+
+/* ---------- data bars ---------- */
+.bars{margin-top:32px;display:flex;flex-direction:column;gap:18px}
+.bar-row{display:grid;grid-template-columns:minmax(120px,230px) 1fr 92px;align-items:center;gap:14px}
+.bar-label{font-size:clamp(12.5px,1.7vw,14px);color:var(--text-dim)}
+.bar-track{height:14px;background:rgba(255,255,255,.05);border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,rgba(242,78,0,.55),var(--orange));width:0;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.bar-fill.dim{background:rgba(255,255,255,.22)}
+.bar-val{font-size:clamp(12.5px,1.7vw,14px);font-weight:700;text-align:right}
+.bar-note{margin-top:18px;color:var(--text-faint);font-size:clamp(12px,1.6vw,13.5px)}
+
+/* ---------- pillars ---------- */
+.pillars{display:grid;gap:16px;margin-top:32px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.pillar{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);padding:clamp(20px,3vw,26px)}
+.pillar .n{
+  width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;
+  background:var(--orange-soft);color:var(--orange);font-weight:800;font-size:15px;margin-bottom:14px;
+}
+.pillar h3{font-size:clamp(15px,2vw,17px);font-weight:700;margin-bottom:6px}
+.pillar p{color:var(--text-dim);font-size:clamp(13.5px,1.8vw,14.5px)}
+
+/* ---------- pricing ---------- */
+.plans{display:grid;gap:18px;margin-top:36px;grid-template-columns:1fr;max-width:560px}
+.plan{
+  background:var(--card);border:1px solid rgba(242,78,0,.55);
+  border-radius:var(--radius);padding:clamp(24px,3.4vw,34px);
+  display:flex;flex-direction:column;
+  background:linear-gradient(180deg,rgba(242,78,0,.07),var(--card) 45%);
+}
+.plan .tag{
+  align-self:flex-start;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+  font-weight:800;color:var(--orange);background:var(--orange-soft);
+  padding:5px 11px;border-radius:99px;margin-bottom:16px;
+}
+.plan h3{font-size:clamp(17px,2.4vw,20px);font-weight:800}
+.plan .price{margin:14px 0 4px;font-size:clamp(30px,4.4vw,40px);font-weight:800;letter-spacing:-.02em}
+.plan .price small{font-size:clamp(13px,1.8vw,15px);font-weight:600;color:var(--text-dim)}
+.plan .per{color:var(--text-faint);font-size:13px;margin-bottom:18px}
+.plan ul{list-style:none;margin-top:4px}
+.plan ul li{
+  color:var(--text-dim);font-size:clamp(13.5px,1.8vw,14.5px);
+  padding:8px 0 8px 24px;position:relative;border-bottom:1px solid rgba(255,255,255,.04);
+}
+.plan ul li:last-child{border-bottom:none}
+.plan ul li::before{
+  content:"✓";position:absolute;left:0;top:8px;color:var(--orange);font-weight:800;font-size:13px;
+}
+.obs{
+  margin-top:26px;background:var(--card);border:1px solid var(--card-border);
+  border-radius:var(--radius);padding:clamp(20px,3vw,26px);
+}
+.obs h3{font-weight:800;color:var(--orange);margin-bottom:8px;text-transform:uppercase;letter-spacing:.1em;font-size:12.5px}
+.obs p{color:var(--text-dim);font-size:clamp(13.5px,1.8vw,15px)}
+.obs p + p{margin-top:8px}
+
+/* ---------- steps ---------- */
+.steps{display:grid;gap:16px;margin-top:32px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.step{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);padding:clamp(20px,3vw,26px)}
+.step .n{
+  width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  background:var(--orange);color:#fff;font-weight:800;font-size:15px;margin-bottom:14px;
+}
+.step h3{font-size:clamp(15px,2vw,17px);font-weight:700;margin-bottom:6px}
+.step p{color:var(--text-dim);font-size:clamp(13.5px,1.8vw,14.5px)}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--card-border);padding:clamp(32px,5vw,48px) 0;position:relative;z-index:2}
+.foot{display:flex;flex-direction:column;gap:6px}
+.foot p{color:var(--text-faint);font-size:13px}
+</style>
+</head>
+<body>
+
+<div class="hero-glow"></div>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <div>
+      <span class="fluxe-mark">FLUXE</span>
+      <span class="fluxe-sub">Assessoria de Marketing e Vendas</span>
+    </div>
+    <span class="top-tag">Proposta Comercial · Óticas Hit's</span>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="eyebrow rv">Óticas Hit's</span>
+    <h1 class="rv">Transformar o Instagram da Hit's em um canal que <span class="hl">traz cliente para a loja todos os dias</span>.</h1>
+    <p class="lead rv">A Hit's já tem o que mais importa: duas lojas consolidadas, 15 mil pessoas seguindo a marca e um diferencial que nenhum concorrente entrega igual, o óculos pronto em até 1 hora. Esta proposta mostra como usar o Instagram para colocar isso na frente das pessoas certas e transformar seguidor em cliente na loja.</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow rv">Contexto</span>
+    <h2 class="rv">O que a Óticas Hit's já construiu</h2>
+    <p class="sec-intro rv">O perfil não parte do zero. Existe base, estrutura e criatividade nas ações. Isso muda completamente o tipo de trabalho a ser feito.</p>
+    <div class="grid c3">
+      <div class="card rv">
+        <h3>Presença consolidada</h3>
+        <p>15,2 mil seguidores, mais de 940 publicações e postagem frequente. A marca é ativa no digital e o público local já conhece o perfil.</p>
+      </div>
+      <div class="card rv">
+        <h3>Perfil bem organizado</h3>
+        <p>Destaques segmentados por loja e por público, artes de campanha com boa qualidade e ações criativas em datas comerciais. Há intenção estratégica clara.</p>
+      </div>
+      <div class="card rv">
+        <h3>Diferencial competitivo forte</h3>
+        <p>Óculos pronto em até 1 hora é um argumento de venda raro no mercado, e hoje ainda aparece pouco no conteúdo. É um ativo pronto para ser explorado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <span class="eyebrow rv">A oportunidade</span>
+    <h2 class="rv">O alcance existe. Falta consistência.</h2>
+    <p class="sec-intro rv">Ao levantar as visualizações dos Reels recentes, um padrão aparece: quando a conta produz o conteúdo certo, ela chega a dezenas de milhares de pessoas. A oportunidade está em <span class="hl">replicar esses picos com estratégia</span>, sem depender apenas de sorteios e promoções.</p>
+    <div class="bars rv">
+      <div class="bar-row">
+        <span class="bar-label">Sorteio Mês das Mães</span>
+        <div class="bar-track"><div class="bar-fill" data-w="100%"></div></div>
+        <span class="bar-val">87,3 mil</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">Reels de maior alcance</span>
+        <div class="bar-track"><div class="bar-fill" data-w="48%"></div></div>
+        <span class="bar-val">26 a 46 mil</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">Promoções pontuais</span>
+        <div class="bar-track"><div class="bar-fill dim" data-w="12%"></div></div>
+        <span class="bar-val">3,5 a 11,5 mil</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">Conteúdo do dia a dia</span>
+        <div class="bar-track"><div class="bar-fill dim" data-w="2%"></div></div>
+        <span class="bar-val">400 a 700</span>
+      </div>
+      <p class="bar-note">Visualizações por Reel, levantamento feito no perfil @oticas_hits.</p>
+    </div>
+    <p class="sec-intro rv" style="margin-top:28px">Outro ponto importante: os picos de visualização geram pouca conversa. O Reel de 87 mil views registrou cerca de 10 comentários. Isso significa que há espaço enorme para conteúdo que gere interação espontânea, salvamento e compartilhamento, os sinais que o Instagram usa para distribuir ainda mais. Quando isso acontece, o alcance deixa de depender de brinde e passa a construir relacionamento com quem realmente compra.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow rv">Estratégia</span>
+    <h2 class="rv">Transformar picos em padrão</h2>
+    <p class="sec-intro rv">O trabalho é canalizar o potencial de alcance que a conta já demonstrou para uma linha editorial consistente, que gere audiência fiel e movimento nas duas lojas.</p>
+    <div class="pillars">
+      <div class="pillar rv">
+        <div class="n">01</div>
+        <h3>Linha editorial definida</h3>
+        <p>Calendário de conteúdo com pautas planejadas, equilibrando promoções, dicas, bastidores e produto. A performance deixa de oscilar ao sabor de ações pontuais.</p>
+      </div>
+      <div class="pillar rv">
+        <div class="n">02</div>
+        <h3>Conteúdo que gera conversa</h3>
+        <p>Dicas sobre lentes e armações, antes e depois de clientes, provas sociais e conteúdos salváveis. O objetivo é interação genuína, não só visualização.</p>
+      </div>
+      <div class="pillar rv">
+        <div class="n">03</div>
+        <h3>O gancho da 1 hora no centro</h3>
+        <p>O diferencial de entregar óculos pronto em até 1 hora vira tema recorrente de Reels, mostrando o processo na prática e criando um motivo claro para escolher a Hit's.</p>
+      </div>
+      <div class="pillar rv">
+        <div class="n">04</div>
+        <h3>Do perfil para a loja</h3>
+        <p>Legendas, destaques e link da bio direcionados para conversão: mensagem no WhatsApp e visita às unidades Tabajara e Capela.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <span class="eyebrow rv">Execução</span>
+    <h2 class="rv">Como funciona na prática</h2>
+    <p class="sec-intro rv">A Fluxe assume a operação do Instagram da Óticas Hit's, da captação à publicação, com rotina definida e acompanhamento contínuo.</p>
+    <div class="grid c2">
+      <div class="card rv">
+        <h3>Captação presencial</h3>
+        <ul>
+          <li>Gravações periódicas nas lojas, conforme cronograma</li>
+          <li>Produto, equipe, bastidores e o processo do óculos em 1 hora</li>
+          <li>Depoimentos e provas sociais de clientes</li>
+        </ul>
+      </div>
+      <div class="card rv">
+        <h3>Produção de conteúdo</h3>
+        <ul>
+          <li>Planejamento de pautas mensais</li>
+          <li>Roteirização estratégica de cada vídeo</li>
+          <li>Edição de Reels e conteúdos curtos</li>
+          <li>Criação de artes complementares quando necessário</li>
+        </ul>
+      </div>
+      <div class="card rv">
+        <h3>Gestão do Instagram</h3>
+        <ul>
+          <li>Organização estratégica do feed</li>
+          <li>Publicação dos conteúdos</li>
+          <li>Legendas escritas com foco em conversão</li>
+          <li>Ajustes contínuos de posicionamento</li>
+        </ul>
+      </div>
+      <div class="card rv">
+        <h3>Acompanhamento e ajustes</h3>
+        <ul>
+          <li>Análise de desempenho dos conteúdos</li>
+          <li>Identificação do que gera mais interação e visita</li>
+          <li>Ajustes de temas e formatos ao longo do projeto</li>
+          <li>Reuniões de alinhamento periódicas</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow rv">Investimento</span>
+    <h2 class="rv">Plano de 3 meses</h2>
+    <div class="plans">
+      <div class="plan rv">
+        <span class="tag">Gestão + Produção de Conteúdo</span>
+        <h3>Instagram completo da Óticas Hit's</h3>
+        <div class="price">R$ 1.500<small>/mês</small></div>
+        <div class="per">Contrato de 3 meses</div>
+        <ul>
+          <li>Captação presencial nas lojas, conforme cronograma</li>
+          <li>Planejamento de pautas e roteirização</li>
+          <li>Edição de Reels e conteúdos curtos</li>
+          <li>Gestão completa do Instagram</li>
+          <li>Legendas com foco em conversão</li>
+          <li>Acompanhamento e ajustes estratégicos</li>
+        </ul>
+      </div>
+    </div>
+    <div class="obs rv">
+      <h3>Observações</h3>
+      <p>Formas de pagamento: Pix, transferência bancária ou cartão.</p>
+      <p>Ao final dos 3 meses, avaliamos os resultados e definimos juntos os próximos passos, incluindo a possibilidade de somar tráfego pago à estratégia.</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <span class="eyebrow rv">Próximos passos</span>
+    <h2 class="rv">Como começamos</h2>
+    <div class="steps">
+      <div class="step rv"><div class="n">01</div><h3>Aprovação</h3><p>Você aprova a proposta e alinhamos os detalhes finais.</p></div>
+      <div class="step rv"><div class="n">02</div><h3>Contrato</h3><p>Assinatura do contrato e primeiro pagamento.</p></div>
+      <div class="step rv"><div class="n">03</div><h3>Alinhamento</h3><p>Reunião de imersão para definir posicionamento, pautas e cronograma de captação.</p></div>
+      <div class="step rv"><div class="n">04</div><h3>Execução</h3><p>Início da rotina de captação, produção e publicação dos conteúdos.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span class="fluxe-mark">FLUXE</span>
+    <p>Assessoria de Marketing e Vendas · agenciafluxe@gmail.com · Aracaju, SE · 2026</p>
+  </div>
+</footer>
+
+<script>
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('in');
+      e.target.querySelectorAll('.bar-fill').forEach(b=>{ b.style.width = b.dataset.w; });
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:.12,rootMargin:"0px 0px -40px 0px"});
+document.querySelectorAll('.rv').forEach((el,i)=>{
+  el.style.transitionDelay = (Math.min(i%6,4)*0.06)+'s';
+  io.observe(el);
+});
+</script>
+</body>
+</html>
